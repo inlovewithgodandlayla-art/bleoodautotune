@@ -1,0 +1,363 @@
+{
+ "profile": "BLEOODTUNE",
+ "role": "foundational signature autotune profile (not an album era)",
+ "version": "0.1-draft",
+ "reference_set": {
+  "files": 4,
+  "ids": [
+   "18-48-29",
+   "18-51-02",
+   "18-53-17",
+   "18-56-22"
+  ],
+  "source": "lalal.ai 60 s vocal-only previews, iPhone screen recordings, AAC ~126 kbps, 44.1 kHz",
+  "limits": [
+   "AI-separated vocals: reverb/delay tails likely stripped or smeared",
+   "lossy twice (original + screen recording AAC)",
+   "first ~60 s of each song only",
+   "pitch tracker trusted only 15-30% of frames (clean sustained voiced parts); 10 ms measurement hop"
+  ]
+ },
+ "shared_traits_measured": {
+  "note_center_lock": {
+   "within_10_cents_pct_per_file": [
+    84,
+    79,
+    82,
+    74
+   ],
+   "median_abs_dev_cents_range": [
+    2.4,
+    3.4
+   ],
+   "status": "measured",
+   "confidence": "medium-high",
+   "note": "chance level ~40% within +/-10c; all four 74-84%"
+  },
+  "flat_sustained_notes": {
+   "plateau_pitch_std_cents_median_range": [
+    3.5,
+    5.3
+   ],
+   "plateau_len_ms_median_range": [
+    120.0,
+    140.0
+   ],
+   "status": "measured",
+   "confidence": "medium-high",
+   "note": "very little residual vibrato/drift inside held notes in all four songs"
+  },
+  "fast_note_transitions": {
+   "big_steps_pooled": 91,
+   "share_done_within_10ms": 0.78,
+   "share_within_20ms": 0.86,
+   "p90_ms": 40.0,
+   "status": "measured",
+   "confidence": "medium",
+   "note": "10 ms is the measurement floor; cannot tell 0 ms from 10 ms. ~14% of steps take >20 ms (glides or tracker noise)"
+  },
+  "no_interchannel_delay": {
+   "LR_best_lag_ms": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "measured",
+   "confidence": "medium",
+   "note": "no Haas-style L/R time offset"
+  }
+ },
+ "song_specific_measured": {
+  "grid_offset_cents_from_A440": {
+   "values_cents": {
+    "18-48-29": 0.6,
+    "18-51-02": -30.3,
+    "18-53-17": -40.3,
+    "18-56-22": 46.2
+   },
+   "status": "measured",
+   "confidence": "high",
+   "note": "vocal locked to a note grid that differs per song -> engine needs a tune-reference offset control with auto-detect"
+  },
+  "tone": {
+   "18-48-29": {
+    "centroid_hz": 4464,
+    "pct_above_6k": 35.9,
+    "pct_250_800": 18.7
+   },
+   "18-51-02": {
+    "centroid_hz": 1850,
+    "pct_above_6k": 9.1,
+    "pct_250_800": 40.5
+   },
+   "18-53-17": {
+    "centroid_hz": 2224,
+    "pct_above_6k": 8.6,
+    "pct_250_800": 48.3
+   },
+   "18-56-22": {
+    "centroid_hz": 4866,
+    "pct_above_6k": 39.1,
+    "pct_250_800": 24.2
+   }
+  },
+  "dynamics": {
+   "18-48-29": {
+    "rms_p10_p95_spread_db": 11.1,
+    "crest_db": 14.4
+   },
+   "18-51-02": {
+    "rms_p10_p95_spread_db": 6.9,
+    "crest_db": 11.5
+   },
+   "18-53-17": {
+    "rms_p10_p95_spread_db": 6.3,
+    "crest_db": 11.2
+   },
+   "18-56-22": {
+    "rms_p10_p95_spread_db": 13.1,
+    "crest_db": 15.5
+   }
+  },
+  "tails": {
+   "18-48-29": {
+    "tail_20dB_ms": 60.0,
+    "n_tails": 7
+   },
+   "18-51-02": {
+    "tail_20dB_ms": 30.0,
+    "n_tails": 7
+   },
+   "18-53-17": {
+    "tail_20dB_ms": 30.0,
+    "n_tails": 1
+   },
+   "18-56-22": {
+    "tail_20dB_ms": 350.0,
+    "n_tails": 6
+   }
+  }
+ },
+ "estimated_engine_settings": {
+  "retune_speed_ms": {
+   "value": "0-10 (target ~5)",
+   "status": "estimated",
+   "confidence": "medium"
+  },
+  "correction_strength_pct": {
+   "value": "95-100",
+   "status": "estimated",
+   "confidence": "medium"
+  },
+  "humanize_flex": {
+   "value": "minimal; ~4 cents residual in held notes",
+   "status": "estimated",
+   "confidence": "medium"
+  },
+  "transition_glide": {
+   "value": "optional short portamento up to ~40 ms",
+   "status": "estimated",
+   "confidence": "low-medium"
+  },
+  "tune_reference_offset_cents": {
+   "value": "per-song, auto-detect; observed -40..+46",
+   "status": "measured",
+   "confidence": "high"
+  },
+  "key_scale": {
+   "value": "user-selected; chromatic vs scale-locked not determinable",
+   "status": "insufficient",
+   "confidence": "none"
+  }
+ },
+ "not_determined": {
+  "formant_character": "LPC medians F1~650-780, F2~1620-1830, F3~2900-3240 Hz with wide vowel-dependent spread and no dry reference -> cannot tell if formants are shifted or preserved; default to preserve",
+  "reverb": "stems look nearly dry (30-60 ms tails in 3 of 4, 350 ms in one) but separation strips tails and only 1-7 tails per file",
+  "delay": "not measured",
+  "saturation_distortion": "not measured",
+  "compression_eq": "differs by song; no shared target",
+  "vocal_doubling": "side energy -9..-12 dB in 500-6k Hz for 3 of 4 songs hints at stereo layering; inconclusive",
+  "unique_effects": "not examined"
+ },
+ "validation_targets_for_engine": {
+  "within_10_cents_pct": ">= 74",
+  "plateau_pitch_std_cents": "<= ~5",
+  "steps_done_within_10ms_pct": ">= ~78",
+  "p90_transition_ms": "<= ~40"
+ },
+ "per_file_measurements": {
+  "18-48-29": {
+   "n_voiced_frames": 1307,
+   "grid_offset_c": 0.6227591135782418,
+   "within3c": 0.5302218821729151,
+   "within5c": 0.5447589900535578,
+   "within10c": 0.8370313695485846,
+   "mad_c": 2.4302815796858668,
+   "plateau_std_c_median": 4.050189738444794,
+   "plateau_len_ms_median": 140.0,
+   "n_plateaus": 45,
+   "rms_p10_p95_spread_db": 11.056322764788689,
+   "crest_db": 14.364235835925472,
+   "tilt_db_per_oct_200_4k": -2.587316252412356,
+   "centroid_hz": 4464.455351683232,
+   "bands_pct": {
+    "80-250": 16.6,
+    "250-800": 18.7,
+    "800-2500": 18.1,
+    "2500-6000": 10.6,
+    "6000-10000": 18.2,
+    "10000-16000": 17.7
+   },
+   "side_mid_db_by_band": {
+    "80-500": -13.5,
+    "500-2500": -9.0,
+    "2500-6000": -11.3,
+    "6000-16000": -16.2
+   },
+   "LR_best_lag_ms": 0.0,
+   "tail_20dB_ms_median": 60.0,
+   "n_tails": 7,
+   "formants_n": 175,
+   "F1_F2_F3_median": [
+    694.3012863925909,
+    1802.7452337654577,
+    2926.0589051795905
+   ],
+   "F1_F2_F3_iqr": [
+    323.0046164916947,
+    856.1030148639966,
+    744.1733123516792
+   ]
+  },
+  "18-51-02": {
+   "n_voiced_frames": 1774,
+   "grid_offset_c": -30.33948767965174,
+   "within3c": 0.5045095828635852,
+   "within5c": 0.6848928974069899,
+   "within10c": 0.7857948139797069,
+   "mad_c": 2.987072117979772,
+   "plateau_std_c_median": 5.326102075998622,
+   "plateau_len_ms_median": 120.0,
+   "n_plateaus": 65,
+   "rms_p10_p95_spread_db": 6.874191722772872,
+   "crest_db": 11.539388457693548,
+   "tilt_db_per_oct_200_4k": -4.77383842605423,
+   "centroid_hz": 1849.870961024308,
+   "bands_pct": {
+    "80-250": 13.3,
+    "250-800": 40.5,
+    "800-2500": 29.4,
+    "2500-6000": 7.1,
+    "6000-10000": 4.0,
+    "10000-16000": 5.1
+   },
+   "side_mid_db_by_band": {
+    "80-500": -10.7,
+    "500-2500": -10.3,
+    "2500-6000": -9.2,
+    "6000-16000": -11.8
+   },
+   "LR_best_lag_ms": 0.0,
+   "tail_20dB_ms_median": 30.0,
+   "n_tails": 7,
+   "formants_n": 233,
+   "F1_F2_F3_median": [
+    719.8019864632569,
+    1673.3416367009738,
+    3239.330004554214
+   ],
+   "F1_F2_F3_iqr": [
+    221.16755310568522,
+    646.0134564299701,
+    769.4442034046947
+   ]
+  },
+  "18-53-17": {
+   "n_voiced_frames": 1328,
+   "grid_offset_c": -40.3197243418193,
+   "within3c": 0.338855421686747,
+   "within5c": 0.6408132530120482,
+   "within10c": 0.8192771084337349,
+   "mad_c": 3.4046040030164315,
+   "plateau_std_c_median": 4.01446700862067,
+   "plateau_len_ms_median": 120.0,
+   "n_plateaus": 39,
+   "rms_p10_p95_spread_db": 6.342233476576769,
+   "crest_db": 11.214695391297873,
+   "tilt_db_per_oct_200_4k": -2.8675748247417303,
+   "centroid_hz": 2223.931934323659,
+   "bands_pct": {
+    "80-250": 2.0,
+    "250-800": 48.3,
+    "800-2500": 21.2,
+    "2500-6000": 19.8,
+    "6000-10000": 4.2,
+    "10000-16000": 4.4
+   },
+   "side_mid_db_by_band": {
+    "80-500": -12.7,
+    "500-2500": -10.8,
+    "2500-6000": -12.1,
+    "6000-16000": -11.4
+   },
+   "LR_best_lag_ms": 0.0,
+   "tail_20dB_ms_median": 30.0,
+   "n_tails": 1,
+   "formants_n": 201,
+   "F1_F2_F3_median": [
+    647.42536507249,
+    1624.1804179559279,
+    3223.1924821743405
+   ],
+   "F1_F2_F3_iqr": [
+    103.06837789922793,
+    623.029455060454,
+    355.6134976029907
+   ]
+  },
+  "18-56-22": {
+   "n_voiced_frames": 872,
+   "grid_offset_c": 46.177607474045445,
+   "within3c": 0.5837155963302753,
+   "within5c": 0.6055045871559633,
+   "within10c": 0.7408256880733946,
+   "mad_c": 2.5905080390367763,
+   "plateau_std_c_median": 3.480569043132341,
+   "plateau_len_ms_median": 130.0,
+   "n_plateaus": 21,
+   "rms_p10_p95_spread_db": 13.103244324046681,
+   "crest_db": 15.454844055655862,
+   "tilt_db_per_oct_200_4k": -3.352707536445206,
+   "centroid_hz": 4866.0694984676065,
+   "bands_pct": {
+    "80-250": 5.7,
+    "250-800": 24.2,
+    "800-2500": 21.2,
+    "2500-6000": 9.9,
+    "6000-10000": 18.5,
+    "10000-16000": 20.6
+   },
+   "side_mid_db_by_band": {
+    "80-500": -15.7,
+    "500-2500": -11.6,
+    "2500-6000": -14.4,
+    "6000-16000": -20.7
+   },
+   "LR_best_lag_ms": 0.0,
+   "tail_20dB_ms_median": 350.0,
+   "n_tails": 6,
+   "formants_n": 118,
+   "F1_F2_F3_median": [
+    781.9055445619981,
+    1828.0264816801264,
+    3143.623784130545
+   ],
+   "F1_F2_F3_iqr": [
+    580.1294636680249,
+    977.3110384819245,
+    661.2350664387614
+   ]
+  }
+ }
+}
